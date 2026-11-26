@@ -8,9 +8,9 @@ CODE_LENGTH = 4
 def generate_codes():
     return list(permutations(COLORS, CODE_LENGTH))
 
-"Provides the feedback to the AI in this format: (X, Y)"
-"X: Represents X amount of Correct Color in Correct position"
-"Y: Represents Y amount Of Correct Colors but in Wrong position"
+"Provides the feedback to the AI in this format: (exact, misplaced)"
+"exact: Represents X amount of Correct Color in Correct position"
+"misplaced: Represents Y amount Of Correct Colors but in Wrong position"
 def get_feedback(secret, guess):
     exact = 0
 
