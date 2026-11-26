@@ -8,9 +8,21 @@ CODE_LENGTH = 4
 def generate_codes():
     return list(permutations(COLORS, CODE_LENGTH))
 
-
+"Provides the feedback to the AI in this format: (X, Y)"
+"X: Represents X amount of Correct Color in Correct position"
+"Y: Represents Y amount Of Correct Colors but in Wrong position"
 def get_feedback(secret, guess):
-    exact = sum(s == g for s, g in zip(secret, guess))
+    exact = 0
+
+    "Compare the guess and secret code using zip function"
+    "Zip pairs elements of two sequences based off their position and compares then to see if they are equal or not"
+    "Returns an array of boolean values"
+    "e.g s = {r,g} and g = {g,g} then zip(s,g) = {False, True}"
+    "We can sum those to see how many is exact"
+    for s, g in zip(secret, guess):
+        if s == g:
+            exact += 1
+
     total_matches = len(set(secret) & set(guess))
     misplaced = total_matches - exact
 
@@ -25,3 +37,4 @@ if __name__ == "__main__":
     guess = ("R", "B", "G", "P")
 
     print("Feedback:", get_feedback(secret, guess))
+    "Should recieve (2,1)"
